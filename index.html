@@ -1,0 +1,250 @@
+<html>
+<head>
+	<meta charset="utf-8">
+	<title>atlas Query</title>
+	<meta name="description" content="a tool for quickly searching for cardboard in multiple tabs at the same time">
+	<meta name="author" content="Steven">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link href="//fonts.googleapis.com/css?family=Raleway:400,300,600" rel="stylesheet" type="text/css">
+	<link rel="stylesheet" href="css/reset.css">
+	<link rel="stylesheet" href="css/skeleton/skeleton.css">
+	<link rel="stylesheet" href="css/aq.css">
+	<!--link rel="icon" type="image/png" href="images/favicon.png"-->
+
+	<script type="text/javascript">
+	
+	function cardSearch() {
+	
+		const tcgplayer = document.getElementById('tcgplayer');
+		const facetoface = document.getElementById('facetoface');
+		const fourohonegames = document.getElementById('fourohonegames');
+		const ebay = document.getElementById('ebay');
+		const pc = document.getElementById('pc');
+		const scryfall = document.getElementById('scryfall');
+		const ccac = document.getElementById('ccac');
+		const snapcastermtg = document.getElementById('snapcastermtg');
+		
+		var searchTerm = 
+			encodeURIComponent(document.getElementById('cardQuery').value);
+		
+		window.localStorage.setItem('tcgplayer', tcgplayer.checked);
+		window.localStorage.setItem('facetoface', facetoface.checked);
+		window.localStorage.setItem('fourohonegames', fourohonegames.checked);
+		window.localStorage.setItem('ebay', ebay.checked);
+		window.localStorage.setItem('pc', pc.checked);
+		window.localStorage.setItem('scryfall', scryfall.checked);
+		window.localStorage.setItem('ccac', ccac.checked);
+		window.localStorage.setItem('snapcastermtg', snapcastermtg.checked);
+
+		if (tcgplayer.checked) {
+			window.open(
+				'https://www.tcgplayer.com/search/all/product?q=' + searchTerm + '&view=grid', 
+				'tcgpWindow'
+			);
+		}
+
+		if (facetoface.checked) {
+			window.open(
+				'https://facetofacegames.com/search?q=' + searchTerm, 
+				'faceWindow'
+			);
+		}
+
+		if (fourohonegames.checked) {
+			window.open(
+				'https://store.401games.ca/pages/search-results?q=' + searchTerm, 
+				'fourOhOneWindow'
+			);
+		}
+
+		if (ebay.checked) {
+			window.open(
+				'https://www.ebay.ca/sch/i.html?_from=R40&_nkw=' + searchTerm + '&_sacat=0&rt=nc&LH_Sold=1&LH_Complete=1', 
+				'ebayWindow'
+			);
+		}
+
+		if (pc.checked) {
+			window.open(
+				'https://www.pricecharting.com/search-products?q=' + searchTerm + '&type=prices', 
+				'pcWindow'
+			);
+		}
+
+		if (scryfall.checked) {
+			window.open(
+				'https://scryfall.com/search?q=' + searchTerm, 
+				'scryfallWindow'
+			);
+		}
+
+		if (ccac.checked) {
+            window.open(
+                'https://atlascollectables-admin.crystalcommerce.com/inventory/update?utf8=%E2%9C%93&form_action=&page=1&per_page_number=200&in_category_tree_by_id=&search=' + searchTerm + '&commit=Go', 
+                'ccacWindow'
+            );
+        }
+
+		if (snapcastermtg.checked) {
+            window.open(
+                'https://www.snapcaster.ca/singles/magic-the-gathering?q=' + searchTerm + '&sortBy=price-asc', 
+                'snapcastermtgWindow'
+            );
+        }
+	}
+
+    function ccLookup() {
+        var searchTerm = 
+            encodeURIComponent(document.getElementById('ccQuery').value);
+        
+        window.open(
+            'https://atlascollectables-admin.crystalcommerce.com/orders?utf8=✓&current_order_id=&any_status=1&order_search%5Bby_short_statuses%5D%5B%5D=pending&order_search%5Bby_short_statuses%5D%5B%5D=paid&order_search%5Bby_short_statuses%5D%5B%5D=processing&order_search%5Bby_short_statuses%5D%5B%5D=closed&order_search%5Bby_short_statuses%5D%5B%5D=preorder&order_search%5Bby_short_statuses%5D%5B%5D=void&order_search%5Bby_short_statuses%5D%5B%5D=onhold&commit=Search&order_id='
+                + searchTerm 
+                + '&order_search%5Bcustomer_name_like%5D=&order_search%5Bcustomer_email_like%5D=&time_ago=2025-12-22&order_search%5Bcreated_on_gte%5D=2025-12-22&order_search%5Bcreated_on_lte%5D=&order_search%5Bline_items_name_like%5D=&order_search%5Bcontaining_products_from%5D=&order_search%5Borigin_database_name_eq%5D=&order_search%5Bmongo_market_place_id_eq%5D=&order_search%5Bebay_order_id_eq%5D=&order_search%5Bline_items_ebay_item_id_eq%5D=&tcg_player_order_number=&order_search%5Bhas_any_discount%5D=0&order_search%5Bhas_customer_notes%5D=0&order_search%5Bfunders_type_eq%5D=&order_search%5Binternational_shipping%5D=0&order_search%5Bin_store_pickup%5D=0&order_search%5Breferred_orders%5D=0&order_search%5Bhide_in_store_pickup%5D=0&order_search%5Bwith_shipping_method%5D=',
+            'ccWindow'
+        );
+    }
+
+    function eBayLookup() {
+        var searchTerm = 
+            encodeURIComponent(document.getElementById('eBayQuery').value);
+        
+        window.open(
+            'https://atlascollectables-admin.crystalcommerce.com/orders?utf8=✓&current_order_id=&any_status=1&order_search%5Bby_short_statuses%5D%5B%5D=pending&order_search%5Bby_short_statuses%5D%5B%5D=paid&order_search%5Bby_short_statuses%5D%5B%5D=processing&order_search%5Bby_short_statuses%5D%5B%5D=closed&order_search%5Bby_short_statuses%5D%5B%5D=preorder&order_search%5Bby_short_statuses%5D%5B%5D=void&order_search%5Bby_short_statuses%5D%5B%5D=onhold&commit=Search&order_id=&order_search%5Bcustomer_name_like%5D=&order_search%5Bcustomer_email_like%5D=&time_ago=2025-12-22&order_search%5Bcreated_on_gte%5D=2025-12-22&order_search%5Bcreated_on_lte%5D=&order_search%5Bline_items_name_like%5D=&order_search%5Bcontaining_products_from%5D=&order_search%5Borigin_database_name_eq%5D=&order_search%5Bmongo_market_place_id_eq%5D=&order_search%5Bebay_order_id_eq%5D=' 
+                + searchTerm 
+                + '&order_search%5Bline_items_ebay_item_id_eq%5D=&tcg_player_order_number=&order_search%5Bhas_any_discount%5D=0&order_search%5Bhas_customer_notes%5D=0&order_search%5Bfunders_type_eq%5D=&order_search%5Binternational_shipping%5D=0&order_search%5Bin_store_pickup%5D=0&order_search%5Breferred_orders%5D=0&order_search%5Bhide_in_store_pickup%5D=0&order_search%5Bwith_shipping_method%5D=', 
+            'eBayCCWindow'
+        );
+    }
+
+    function tcgPlayerLookup() {
+        var searchTerm = 
+            encodeURIComponent(document.getElementById('tcgPlayerQuery').value);
+        
+        window.open(
+            'https://atlascollectables-admin.crystalcommerce.com/orders?utf8=✓&current_order_id=&any_status=1&order_search%5Bby_short_statuses%5D%5B%5D=pending&order_search%5Bby_short_statuses%5D%5B%5D=paid&order_search%5Bby_short_statuses%5D%5B%5D=processing&order_search%5Bby_short_statuses%5D%5B%5D=closed&order_search%5Bby_short_statuses%5D%5B%5D=preorder&order_search%5Bby_short_statuses%5D%5B%5D=void&order_search%5Bby_short_statuses%5D%5B%5D=onhold&commit=Search&order_id=&order_search%5Bcustomer_name_like%5D=&order_search%5Bcustomer_email_like%5D=&time_ago=2025-12-22&order_search%5Bcreated_on_gte%5D=2025-12-22&order_search%5Bcreated_on_lte%5D=&order_search%5Bline_items_name_like%5D=&order_search%5Bcontaining_products_from%5D=&order_search%5Borigin_database_name_eq%5D=&order_search%5Bmongo_market_place_id_eq%5D=&order_search%5Bebay_order_id_eq%5D=&order_search%5Bline_items_ebay_item_id_eq%5D=&tcg_player_order_number='
+                + searchTerm
+                + '&order_search%5Bhas_any_discount%5D=0&order_search%5Bhas_customer_notes%5D=0&order_search%5Bfunders_type_eq%5D=&order_search%5Binternational_shipping%5D=0&order_search%5Bin_store_pickup%5D=0&order_search%5Breferred_orders%5D=0&order_search%5Bhide_in_store_pickup%5D=0&order_search%5Bwith_shipping_method%5D=',
+             'tcgPlayerCCWindow'
+        );
+    }
+	
+	window.addEventListener('load', () => {
+		if (window.localStorage.getItem('snapcastermtg') === null) {
+			// initialize local storage
+			window.localStorage.setItem('tcgplayer', false);
+			window.localStorage.setItem('facetoface', false);
+			window.localStorage.setItem('fourohonegames', false);
+			window.localStorage.setItem('ebay', false);
+			window.localStorage.setItem('pc', false);
+			window.localStorage.setItem('scryfall', false);
+			window.localStorage.setItem('ccac', false);
+			window.localStorage.setItem('snapcastermtg', false);
+		}
+		
+		else {
+			const tcgplayer = document.getElementById('tcgplayer');
+			const facetoface = document.getElementById('facetoface');
+			const fourohonegames = document.getElementById('fourohonegames');
+			const ebay = document.getElementById('ebay');
+			const pc = document.getElementById('pc');
+			const scryfall = document.getElementById('scryfall');
+			const ccac = document.getElementById('ccac');
+			const snapcastermtg = document.getElementById('snapcastermtg');
+			
+			tcgplayer.checked = ('true' === window.localStorage.getItem('tcgplayer'));
+			facetoface.checked = ('true' === window.localStorage.getItem('facetoface'));
+			fourohonegames.checked = ('true' === window.localStorage.getItem('fourohonegames'));
+			ebay.checked = ('true' === window.localStorage.getItem('ebay'));
+			pc.checked = ('true' === window.localStorage.getItem('pc'));
+			scryfall.checked = ('true' === window.localStorage.getItem('scryfall'));
+			ccac.checked = ('true' === window.localStorage.getItem('ccac'));
+			snapcastermtg.checked = ('true' === window.localStorage.getItem('snapcastermtg'));
+		}
+	});
+	</script>
+</head>
+<body>
+	<div class="container">
+		<h1>atlas Query</h1>
+		<form onsubmit="cardSearch(); return false;">
+			<div class="row">
+				<label for="cardQuery">your query for the oracle</label>
+				<input class="u-full-width" type="text" placeholder="name a card..." id="cardQuery">
+			</div>
+			<div class="row">
+				<div class="six columns">
+					<label class="option">
+						<input type="checkbox" id="tcgplayer">
+						<span class="label-body">tcg player</span>
+					</label>
+					<label class="option">
+						<input type="checkbox" id="pc">
+						<span class="label-body">price charting</span>
+					</label>
+					<label class="option">
+						<input type="checkbox" id="ebay">
+						<span class="label-body">ebay (sold listings)</span>
+					</label>
+					<label class="option">
+						<input type="checkbox" id="ccac">
+						<span class="label-body">crystal commerce (atlas)</span>
+					</label>
+				</div>
+				<div class="six columns">
+					<label class="option">
+						<input type="checkbox" id="snapcastermtg">
+						<span class="label-body">snapcaster (mtg)</span>
+					</label>
+					<label class="option">
+						<input type="checkbox" id="fourohonegames">
+						<span class="label-body">401 games</span>
+					</label>
+					<label class="option">
+						<input type="checkbox" id="facetoface">
+						<span class="label-body">face to face</span>
+					</label>
+					<label class="option">
+						<input type="checkbox" id="scryfall">
+						<span class="label-body">scryfall</span>
+					</label>
+				</div>
+			</div>
+			<div class="row">
+				<input class="button-primary u-full-width" type="submit" value="Search">
+			</div>
+		</form>
+
+		<form onsubmit="ccLookup(); return false;">
+			<div class="row">
+				<label for="ccQuery">find an order in CC</label>
+				<input class="u-full-width" type="text" placeholder="crystal commerce order ID..." id="ccQuery">
+			</div>
+			<div class="row">
+				<input class="button-primary u-full-width" type="submit" value="Search">
+			</div>
+		</form>
+
+		<form onsubmit="eBayLookup(); return false;">
+			<div class="row">
+				<label for="eBayQuery">find an eBay order in CC</label>
+				<input class="u-full-width" type="text" placeholder="eBay order ID..." id="eBayQuery">
+			</div>
+			<div class="row">
+				<input class="button-primary u-full-width" type="submit" value="Search">
+			</div>
+		</form>
+
+		<form onsubmit="tcgPlayerLookup(); return false;">
+			<div class="row">
+				<label for="tcgPlayerQuery">find a tcgPlayer order in CC</label>
+				<input class="u-full-width" type="text" placeholder="tcgPlayer order ID..." id="tcgPlayerQuery">
+			</div>
+			<div class="row">
+				<input class="button-primary u-full-width" type="submit" value="Search">
+			</div>
+		</form>
+
+	</div>
+</body>
+</html>
